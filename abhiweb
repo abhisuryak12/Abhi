@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Abhishek Singh | Academic Portfolio</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: black;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero img {
+    width: 180px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 15px;
+}
+
+section {
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h2 {
+    border-bottom: 2px solid #00ffd5;
+    padding-bottom: 5px;
+}
+
+li {
+    margin: 5px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header class="hero">
+    <img id="profile-img">
+    <h1 id="name"></h1>
+    <h2 id="title"></h2>
+    <p id="about"></p>
+</header>
+
+<section>
+    <h2>Skills</h2>
+    <ul id="skills"></ul>
+</section>
+
+<section>
+    <h2>Experience</h2>
+    <ul id="experience"></ul>
+</section>
+
+<section>
+    <h2>Publications</h2>
+    <div id="publications"></div>
+</section>
+
+<section>
+    <h2>Workshops</h2>
+    <ul id="workshops"></ul>
+</section>
+
+<footer>
+    <p>© 2026 Dr. Abhishek Singh</p>
+</footer>
+
+<script>
+// ================== EDIT YOUR DATA HERE ==================
+const data = {
+  name: "Dr. Abhishek Singh",
+  title: "Assistant Professor (Statistics), MIT-WPU",
+  about: "Assistant Professor specializing in Sampling Theory, Neutrosophic Statistics, and Machine Learning. Focused on efficient estimation under uncertainty and real-world applications.",
+
+  photo: "https://i.imgur.com/your-image-link.jpg", // 🔴 Replace with your uploaded GitHub image URL
+
+  skills: [
+    "R Programming",
+    "Python",
+    "Machine Learning",
+    "SPSS",
+    "SQL",
+    "Statistical Inference",
+    "Neutrosophic Statistics"
+  ],
+
+  experience: [
+    "Assistant Professor, MIT-WPU (Dec 2022 – Present)",
+    "Teaching Assistant, IIT (ISM) Dhanbad (2018–2022)"
+  ],
+
+  publications: [
+    {
+      title: "Improved predictive estimators for finite population mean",
+      year: 2019,
+      journal: "Journal of Statistics and Management Systems"
+    },
+    {
+      title: "Neutrosophic regression cum ratio estimators",
+      year: 2023,
+      journal: "Academic Press"
+    },
+    {
+      title: "Ranked Set Generalized Procedure using Searls Technique",
+      year: 2026,
+      journal: "Proceedings of NAS India"
+    }
+  ],
+
+  workshops: [
+    "Applied Multivariate Analysis with R",
+    "Machine Learning A-Z (Udemy)",
+    "AI & ML Workshop (2025)",
+    "GIAN Course: Derivative Pricing"
+  ]
+};
+
+// ================== LOAD CONTENT ==================
+document.getElementById('name').innerText = data.name;
+document.getElementById('title').innerText = data.title;
+document.getElementById('about').innerText = data.about;
+document.getElementById('profile-img').src = data.photo;
+
+document.getElementById('skills').innerHTML =
+    data.skills.map(s => `<li>${s}</li>`).join('');
+
+document.getElementById('experience').innerHTML =
+    data.experience.map(e => `<li>${e}</li>`).join('');
+
+document.getElementById('publications').innerHTML =
+    data.publications.map(p =>
+        `<p>${p.title} (${p.year}) - ${p.journal}</p>`
+    ).join('');
+
+document.getElementById('workshops').innerHTML =
+    data.workshops.map(w => `<li>${w}</li>`).join('');
+
+
+// ================== 3D BACKGROUND ==================
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, 0.1, 1000);
+
+const renderer = new THREE.WebGLRenderer({
+    canvas: document.querySelector('#bg')
+});
+
+renderer.setSize(innerWidth, innerHeight);
+
+const geometry = new THREE.TorusGeometry(10, 3, 16, 100);
+const material = new THREE.MeshStandardMaterial({ color: 0x00ffd5 });
+
+const torus = new THREE.Mesh(geometry, material);
+scene.add(torus);
+
+const light = new THREE.PointLight(0xffffff);
+light.position.set(20,20,20);
+scene.add(light);
+
+camera.position.z = 30;
+
+function animate() {
+    requestAnimationFrame(animate);
+    torus.rotation.x += 0.01;
+    torus.rotation.y += 0.005;
+    renderer.render(scene, camera);
+}
+
+animate();
+</script>
+
+</body>
+</html>
